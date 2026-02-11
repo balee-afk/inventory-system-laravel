@@ -15,6 +15,7 @@ class BarangSeeder extends Seeder
         \App\Models\Barang::create([
             'name' => 'Laptop ASUS ROG',
             'category' => 'Electronics',
+            'supplier_id' => 1,
             'unit_of_measure' => 'Unit',
             'price_per_unit' => 15000000,
             'min_stock' => 5,
@@ -23,6 +24,7 @@ class BarangSeeder extends Seeder
         \App\Models\Barang::create([
             'name' => 'Mouse Logitech',
             'category' => 'Accessories',
+            'supplier_id' => 2,
             'unit_of_measure' => 'Unit',
             'price_per_unit' => 150000,
             'min_stock' => 10,
@@ -31,6 +33,7 @@ class BarangSeeder extends Seeder
         \App\Models\Barang::create([
             'name' => 'Keyboard Mechanical',
             'category' => 'Accessories',
+            'supplier_id' => 1,
             'unit_of_measure' => 'Unit',
             'price_per_unit' => 500000,
             'min_stock' => 8,
@@ -39,6 +42,7 @@ class BarangSeeder extends Seeder
         \App\Models\Barang::create([
             'name' => 'Monitor Dell 24"',
             'category' => 'Electronics',
+            'supplier_id' => 1,
             'unit_of_measure' => 'Unit',
             'price_per_unit' => 2500000,
             'min_stock' => 3,

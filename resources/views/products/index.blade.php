@@ -26,8 +26,10 @@
                             <th>ID</th>
                             <th>Name</th>
                             <th>Category</th>
+                            <th>Supplier</th>
                             <th>Unit</th>
-                            <th>Price</th>
+                            <th>Price (Buy)</th>
+                            <th>Price (Sell)</th>
                             <th>Stock</th>
                             <th>Status</th>
                             <th class="text-center" style="width: 150px;">Actions</th>
@@ -39,8 +41,10 @@
                                 <td>{{ $product->id }}</td>
                                 <td class="fw-bold">{{ $product->name }}</td>
                                 <td><span class="badge bg-secondary">{{ $product->category }}</span></td>
+                                <td>{{ $product->supplier->name ?? '-' }}</td>
                                 <td>{{ $product->unit_of_measure }}</td>
                                 <td>Rp {{ number_format($product->price_per_unit, 0, ',', '.') }}</td>
+                                <td>Rp {{ number_format($product->selling_price, 0, ',', '.') }}</td>
                                 <td>{{ $product->total_stock }}</td>
                                 <td>
                                     @if($product->total_stock <= 0)

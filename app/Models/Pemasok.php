@@ -14,5 +14,8 @@ class Pemasok extends Model
         'address',
     ];
 
-    //
+    public function products()
+    {
+        return $this->hasMany(Barang::class, 'supplier_id');
+    }
 }

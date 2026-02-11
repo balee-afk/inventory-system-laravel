@@ -11,14 +11,15 @@ class TransactionController extends Controller
      */
     public function index()
     {
-        $transactions = \App\Models\Transaksi::with('product')->orderBy('transaction_date', 'desc')->paginate(10);
+        $transactions = \App\Models\Transaksi::with(['product', 'supplier'])->orderBy('transaction_date', 'desc')->paginate(10);
         return view('transactions.index', compact('transactions'));
     }
 
     public function create()
     {
         $products = \App\Models\Barang::all();
-        return view('transactions.create', compact('products'));
+        $suppliers = \App\Models\Pemasok::all();
+        return view('transactions.create', compact('products', 'suppliers'));
     }
 
     public function store(Request $request)
@@ -27,19 +28,21 @@ class TransactionController extends Controller
             'transaction_date' => 'required|date',
             'transaction_type' => 'required|in:IN,OUT',
             'product_id' => 'required|exists:barangs,id',
+            'supplier_id' => 'nullable|exists:pemasoks,id',
             'quantity' => 'required|integer|min:1',
             'total_price' => 'required|numeric|min:0',
         ]);
 
         $product = \App\Models\Barang::findOrFail($validated['product_id']);
 
-        if ($validated['transaction_type'] == 'OUT') {
-            if ($product->total_stock < $validated['quantity']) {
+        if ($validated['transaction_type'] == 'IN') {
+             $product->increment('total_stock', $validated['quantity']);
+        } else {
+             // OUT
+             if ($product->total_stock < $validated['quantity']) {
                 return back()->withErrors(['quantity' => 'Insufficient stock for this transaction. Available: ' . $product->total_stock])->withInput();
             }
             $product->decrement('total_stock', $validated['quantity']);
-        } else {
-            $product->increment('total_stock', $validated['quantity']);
         }
 
         \App\Models\Transaksi::create($validated);

@@ -35,6 +35,19 @@
                         @enderror
                     </div>
 
+                    <div class="col-md-6 mb-3">
+                        <label for="supplier_id" class="form-label">Supplier (Pemasok)</label>
+                        <select class="form-select @error('supplier_id') is-invalid @enderror" id="supplier_id" name="supplier_id">
+                            <option value="">Select Supplier (Optional)</option>
+                            @foreach($suppliers as $supplier)
+                                <option value="{{ $supplier->id }}" {{ old('supplier_id', $product->supplier_id) == $supplier->id ? 'selected' : '' }}>{{ $supplier->name }}</option>
+                            @endforeach
+                        </select>
+                        @error('supplier_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
                     <div class="col-md-4 mb-3">
                         <label for="unit_of_measure" class="form-label">Unit</label>
                         <select class="form-select @error('unit_of_measure') is-invalid @enderror" id="unit_of_measure" name="unit_of_measure" required>
@@ -49,12 +62,23 @@
                     </div>
 
                     <div class="col-md-4 mb-3">
-                        <label for="price_per_unit" class="form-label">Price per Unit</label>
+                        <label for="price_per_unit" class="form-label">Cost Price (Harga Beli)</label>
                         <div class="input-group">
                             <span class="input-group-text">Rp</span>
                             <input type="number" class="form-control @error('price_per_unit') is-invalid @enderror" id="price_per_unit" name="price_per_unit" value="{{ old('price_per_unit', $product->price_per_unit) }}" required min="0">
                         </div>
                         @error('price_per_unit')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label for="selling_price" class="form-label">Selling Price (Harga Jual)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">Rp</span>
+                            <input type="number" class="form-control @error('selling_price') is-invalid @enderror" id="selling_price" name="selling_price" value="{{ old('selling_price', $product->selling_price) }}" min="0">
+                        </div>
+                        @error('selling_price')
                             <div class="invalid-feedback d-block">{{ $message }}</div>
                         @enderror
                     </div>

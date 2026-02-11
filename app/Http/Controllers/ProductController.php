@@ -19,7 +19,8 @@ class ProductController extends Controller
     {
         $categories = ['Electronics', 'Accessories', 'Furniture', 'Stationery', 'Others'];
         $units = ['Unit', 'Pcs', 'Kg', 'Box', 'Pac', 'Set', 'Rim'];
-        return view('products.create', compact('categories', 'units'));
+        $suppliers = \App\Models\Pemasok::all();
+        return view('products.create', compact('categories', 'units', 'suppliers'));
     }
 
     public function store(Request $request)
@@ -29,6 +30,7 @@ class ProductController extends Controller
             'category' => 'required|string|max:255',
             'unit_of_measure' => 'required|string|max:50',
             'price_per_unit' => 'required|numeric|min:0',
+            'selling_price' => 'numeric|min:0|nullable',
             'total_stock' => 'required|integer|min:0',
             'min_stock' => 'required|integer|min:0',
         ]);
@@ -48,7 +50,8 @@ class ProductController extends Controller
         $categories = ['Electronics', 'Accessories', 'Furniture', 'Stationery', 'Others'];
         $units = ['Unit', 'Pcs', 'Kg', 'Box', 'Pac', 'Set', 'Rim'];
         $product = \App\Models\Barang::findOrFail($id);
-        return view('products.edit', compact('product', 'categories', 'units'));
+        $suppliers = \App\Models\Pemasok::all();
+        return view('products.edit', compact('product', 'categories', 'units', 'suppliers'));
     }
 
     public function update(Request $request, string $id)
@@ -58,6 +61,7 @@ class ProductController extends Controller
             'category' => 'required|string|max:255',
             'unit_of_measure' => 'required|string|max:50',
             'price_per_unit' => 'required|numeric|min:0',
+            'selling_price' => 'numeric|min:0|nullable',
             'total_stock' => 'required|integer|min:0',
             'min_stock' => 'required|integer|min:0',
         ]);

@@ -17,6 +17,7 @@ class TransaksiSeeder extends Seeder
             'transaction_date' => now()->subDays(10),
             'transaction_type' => 'IN',
             'product_id' => 1, // Laptop
+            'supplier_id' => 1, // PT. Teknologi Maju
             'quantity' => 10,
             'total_price' => 150000000,
         ]);
@@ -26,6 +27,7 @@ class TransaksiSeeder extends Seeder
             'transaction_date' => now()->subDays(5),
             'transaction_type' => 'IN',
             'product_id' => 2, // Mouse
+            'supplier_id' => 2, // CV. Alat Tulis Murah
             'quantity' => 50,
             'total_price' => 7500000,
         ]);

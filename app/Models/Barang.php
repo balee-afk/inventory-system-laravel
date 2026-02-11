@@ -9,11 +9,17 @@ class Barang extends Model
     protected $fillable = [
         'name',
         'category',
+        'supplier_id',
         'unit_of_measure',
         'price_per_unit',
         'min_stock',
         'total_stock',
     ];
+
+    public function supplier()
+    {
+        return $this->belongsTo(Pemasok::class, 'supplier_id');
+    }
 
     public function transactions()
     {

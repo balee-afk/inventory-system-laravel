@@ -14,6 +14,12 @@ class DashboardController extends Controller
         // Calculate Total Stock Value (Price * Stock)
         $totalStockValue = \App\Models\Barang::sum(\DB::raw('price_per_unit * total_stock'));
 
+        // Calculate Total Income (Stock OUT)
+        $totalIncome = \App\Models\Transaksi::where('transaction_type', 'OUT')->sum('total_price');
+
+        // Calculate Total Expenses (Stock IN)
+        $totalExpenses = \App\Models\Transaksi::where('transaction_type', 'IN')->sum('total_price');
+
         $lowStockCount = \App\Models\Barang::whereColumn('total_stock', '<=', 'min_stock')->where('total_stock', '>', 0)->count();
         $outOfStockCount = \App\Models\Barang::where('total_stock', '<=', 0)->count();
 
@@ -31,6 +37,8 @@ class DashboardController extends Controller
             'totalProducts', 
             'totalSuppliers', 
             'totalStockValue', 
+            'totalIncome',
+            'totalExpenses',
             'lowStockCount', 
             'outOfStockCount',
             'recentTransactions'

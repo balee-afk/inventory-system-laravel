@@ -12,6 +12,7 @@ class Transaksi extends Model
         'product_id',
         'quantity',
         'total_price',
+        'supplier_id',
     ];
 
     protected $casts = [
@@ -21,6 +22,11 @@ class Transaksi extends Model
     public function product()
     {
         return $this->belongsTo(Barang::class, 'product_id');
+    }
+
+    public function supplier()
+    {
+        return $this->belongsTo(Pemasok::class, 'supplier_id');
     }
     //
 }

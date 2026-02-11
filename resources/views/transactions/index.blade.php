@@ -33,6 +33,7 @@
                             <th>Date</th>
                             <th>Type</th>
                             <th>Product</th>
+                            <th>Supplier</th>
                             <th>Qty</th>
                             <th>Total Price</th>
                             <th class="text-center" style="width: 150px;">Actions</th>
@@ -41,7 +42,7 @@
                     <tbody>
                         @forelse($transactions as $transaction)
                             <tr>
-                                <td>{{ \Carbon\Carbon::parse($transaction->transaction_date)->format('d M Y') }}</td>
+                                <td>{{ \Carbon\Carbon::parse($transaction->transaction_date)->format('d M Y H:i') }}</td>
                                 <td>
                                     @if($transaction->transaction_type == 'IN')
                                         <span class="badge bg-success">STOCK IN</span>
@@ -50,6 +51,7 @@
                                     @endif
                                 </td>
                                 <td class="fw-bold">{{ $transaction->product->name ?? 'Deleted Product' }}</td>
+                                <td>{{ $transaction->supplier->name ?? '-' }}</td>
                                 <td>{{ $transaction->quantity }}</td>
                                 <td>Rp {{ number_format($transaction->total_price, 0, ',', '.') }}</td>
                                 <td class="text-center">
